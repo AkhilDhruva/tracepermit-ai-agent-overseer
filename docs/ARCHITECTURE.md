@@ -80,8 +80,9 @@ Omitting an *origin* is the honest exception, and section 5 explains why.
 `index.html` is a single self-contained page: no build step, no dependencies,
 no network calls. The audit console runs **real SHA-256 in your browser via the
 Web Crypto API** — edit a value in the evidence table and the verdict on the
-right recomputes from the new bytes. Nothing is a lookup table and nothing is
-faked.
+right recomputes from the new bytes. In the audit console, nothing is a lookup
+table and nothing is faked. The agent simulation is scripted, and the content
+ids in the provenance trace are illustrative.
 
 CI enforces all four of those properties on every push
 ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)): no external
@@ -179,9 +180,12 @@ leaving a trace is worse than one you can.
 The repository is its own worked example.
 
 ```bash
-sha256sum -c SHA256SUMS      # every published byte re-derives
-ots verify index.html.ots    # when these bytes existed, per Bitcoin
+sha256sum -c SHA256SUMS      # index.html and README.md match their digests
 ```
+
+**The v1.1.0 timestamp is pending.** This version has published digests but no
+OpenTimestamps proof yet. The v1.0.0 release has timestamp proofs, kept in
+`attestations/v1.0.0/`; they attest to the v1.0.0 bytes only.
 
 Full procedure, including signed-commit verification and the calendar-versus-
 block-header distinction: [`../PROVENANCE.md`](../PROVENANCE.md).

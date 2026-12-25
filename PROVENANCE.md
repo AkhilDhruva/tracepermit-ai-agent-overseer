@@ -1,8 +1,8 @@
 # Provenance
 
-This release is cryptographically timestamped with
-[OpenTimestamps](https://opentimestamps.org). The proofs are committed
-alongside the files they attest to.
+The v1.0.0 release is timestamped with
+[OpenTimestamps](https://opentimestamps.org), and its proofs are committed in
+this repository. The v1.1.0 timestamp is pending.
 
 A timestamp attests to **specific bytes**, not to a repository. When the bytes
 change, the old proof does not become wrong — it keeps attesting to the release
@@ -18,12 +18,12 @@ it was made for. This file therefore tracks releases, not just digests.
 ### v1.1.0 — current
 
 ```
-8f63edd19229d74840cfbec88b4657f40bf5255f5a4535845593c638bc5207ed  index.html
-6c5ecbdb30aacafcf0894fcab74c4d654cb45094084eff8f0893b5e1e6bd12bf  README.md
+186b0046c57bf1be027c772f46490c2c686aa64c8c91563b44f6e4301e676867  index.html
+6d62ba7006d7dcb7281798207c015f1ea313272bcab1d884df0a02de201a89ae  README.md
 ```
 
 `SHA256SUMS` holds the same manifest; its own digest is
-`609ab9e0fe9ec4d39f7479bf1707318510651a5fda416673b05d3c8d95f7a6a5`.
+`fd8a0cf754c3bde6eb1fe958400950689ebbcce6df7b79e3c57bfc1287189d25`.
 
 **What changed from v1.0.0, and why.** The results panel carried a stat reading
 *"19/19 cross-language identity vectors agree after I found & fixed a 2⁵³
@@ -39,6 +39,23 @@ workaround: a system whose claims cannot be corrected without leaving a trace
 would be a worse system, and a correction that silently overwrote an
 attestation would be exactly the failure this project exists to make visible.
 The v1.0.0 bytes remain reachable, attested, and wrong — which is the point.
+
+The same release also makes these changes, none of which alters a measured
+result:
+
+- **Agent simulation.** Section 02 now says that it is a scripted simulation and
+  that only the audit console computes its verdict live. Section 03 now says
+  that the content ids in the trace are illustrative. The README and
+  `docs/ARCHITECTURE.md` now limit "nothing is a lookup table and nothing is
+  faked" to the audit console.
+- **Unit.** The example temperatures now read °C. They previously read "mC",
+  which was the wrong unit.
+- **Heading.** Section 02 is now titled "Catch it before it spreads".
+- **Timestamp wording.** The README and `docs/ARCHITECTURE.md` no longer say or
+  imply that v1.1.0 is timestamped.
+
+The digests above replace those published in the earlier v1.1.0 draft, commit
+`d7adec6`, which was never tagged or stamped.
 
 The README was rewritten in the same release. `index.html.ots` and
 `SHA256SUMS.ots` for v1.1.0 do not exist yet; see **Stamping** below.

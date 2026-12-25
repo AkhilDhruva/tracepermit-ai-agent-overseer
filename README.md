@@ -7,7 +7,7 @@ and measured evaluation.
 
 [![integrity](https://github.com/AkhilDhruva/tracepermit-ai-agent-overseer/actions/workflows/ci.yml/badge.svg)](https://github.com/AkhilDhruva/tracepermit-ai-agent-overseer/actions/workflows/ci.yml)
 ![release](https://img.shields.io/badge/release-v1.1.0-blue)
-![timestamped](https://img.shields.io/badge/OpenTimestamps-Bitcoin%20anchored-orange)
+![timestamps](https://img.shields.io/badge/OpenTimestamps-v1.0.0%20stamped%20%7C%20v1.1.0%20pending-lightgrey)
 
 **Author:** Akhil Reddy Gaddam
 
@@ -21,7 +21,8 @@ open index.html          # or just drag it into a browser
 No build step, no dependencies, no server, no network calls. Corrupt anything
 in the evidence table and the verdict recomputes from the new bytes —
 the audit console runs **real SHA-256 in your browser** via the Web Crypto API.
-Nothing is a lookup table and nothing is faked.
+In the audit console, nothing is a lookup table and nothing is faked. The agent
+simulation is scripted, and the content ids in the trace are illustrative.
 
 → **[How it works](docs/ARCHITECTURE.md)** — the gate, the finding classes, the
 measured results, and the published boundary.
@@ -80,18 +81,19 @@ negative results.
 
 ## Verifying this release
 
-The contents are cryptographically timestamped with
-[OpenTimestamps](https://opentimestamps.org), anchored to the Bitcoin
-blockchain:
-
 ```bash
-sha256sum -c SHA256SUMS      # every published byte re-derives
-ots verify index.html.ots    # when these bytes existed
+sha256sum -c SHA256SUMS      # index.html and README.md match their digests
 ```
 
-See [PROVENANCE.md](PROVENANCE.md) for digests, the release history, and the
-calendar-versus-block-header distinction. CI re-runs the digest check on every
-push, and re-verifies the attested bytes at each release tag.
+**The v1.1.0 timestamp is pending.** This version has published digests but no
+[OpenTimestamps](https://opentimestamps.org) proof yet. The v1.0.0 release has
+timestamp proofs, kept in `attestations/v1.0.0/`; they attest to the v1.0.0
+bytes only, not to this version.
+
+See [PROVENANCE.md](PROVENANCE.md) for digests, the release history, how to
+verify the v1.0.0 proofs, and the calendar-versus-block-header distinction. CI
+re-runs the digest check on every push, and re-verifies the attested v1.0.0
+bytes at their release tag.
 
 Fitting for a project about provenance: don't take the publication date on
 trust — check it.
