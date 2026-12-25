@@ -385,8 +385,9 @@
 
   <!-- ORCHESTRATION -->
   <section id="orchestra">
-    <div class="sec-head"><span class="n">02</span><h2>The moat: catch it before it contaminates the build</h2></div>
+    <div class="sec-head"><span class="n">02</span><h2>Catch it before it spreads</h2></div>
     <p class="lead">Real agent systems chain many models — extract, retrieve, analyze, draft, summarize. One unsupported claim upstream silently becomes a premise downstream and poisons the shared build. The Overseer — TracePermit's verdict engine — sits at the gate between every agent and operational memory: a claim that reconstructs to evidence is admitted; a claim that doesn't is quarantined in a sandbox and a human is alerted. <span class="dim">Press run — one agent is hallucinating.</span></p>
+    <p class="lead"><b>This is a scripted simulation. Only the audit console above computes its verdict live.</b></p>
 
     <div class="stage" id="stage">
       <div class="agents" id="agents"></div>
@@ -423,7 +424,7 @@
   <!-- TRACE -->
   <section id="trace">
     <div class="sec-head"><span class="n">03</span><h2>Trace any claim to its bytes</h2></div>
-    <p class="lead">Every sentence a model generates is a warranted assertion whose full derivation is exported as a graph. Click trace: the web expands from the claim, down through each derivation, to the independent evidence roots — a PDF page, a CSV row, an email span. Hover a node for its content id.</p>
+    <p class="lead">Every sentence a model generates is a warranted assertion whose full derivation is exported as a graph. Click trace: the web expands from the claim, down through each derivation, to the independent evidence roots — a PDF page, a CSV row, an email span. Hover a node for its content id. <b>The content ids in this trace are illustrative.</b></p>
 
     <div class="trace-wrap">
       <div class="trace-head">
@@ -474,7 +475,7 @@
         </div>
         <div class="statrow" style="margin-top:20px">
           <div class="stat good"><div class="big">1100<span class="u">/1100</span></div><div class="cap">receipt mutations rejected across 11 tamper operators</div></div>
-          <div class="stat good"><div class="big">19<span class="u">/19</span></div><div class="cap">cross-language identity vectors agree after I found &amp; fixed a 2⁵³ divergence</div></div>
+          <div class="stat good"><div class="big">15<span class="u">/15</span></div><div class="cap">canonicalization boundary vectors conform in the v0.9.1 successor — after 6 of 15 diverged in v0.9.0 under a 2⁵³ defect I found, disclosed and repaired in a versioned successor rather than in place</div></div>
         </div>
       </div>
     </div>
@@ -543,7 +544,7 @@
   function clean(){
     return {
       ev:[
-        {id:'sensor:A', actor:'agent:ingest', value:'temp 812 mC', omitted:false},
+        {id:'sensor:A', actor:'agent:ingest', value:'temp 812 °C', omitted:false},
         {id:'sensor:B', actor:'agent:ingest', value:'stress 415 MPa', omitted:false},
         {id:'maint:log', actor:'agent:ingest', value:'overdue service', omitted:false}
       ],
@@ -635,7 +636,7 @@
       // reset to clean, then apply one corruption for clarity
       S=clean();
       clearActive();
-      if(act==='value'){ S.ev[0].value='temp 999 mC (fabricated)'; btn.classList.add('active'); }
+      if(act==='value'){ S.ev[0].value='temp 999 °C (fabricated)'; btn.classList.add('active'); }
       else if(act==='actor'){ S.ev[1].actor='agent:evil'; btn.classList.add('active'); }
       else if(act==='rollback'){ S.rollback=true; btn.classList.add('active'); }
       else if(act==='omit'){ S.ev[2].omitted=true; btn.classList.add('active','cond'); }
@@ -653,7 +654,7 @@
     {id:'claim', t:'claim', l:'Turbine 7: elevated risk', cid:'sha256:d711…', x:.5, y:.10, cls:'claim'},
     {id:'d1', t:'derivation · risk model', l:'combine(temp, stress)', cid:'sha256:1f8c…', x:.30, y:.42},
     {id:'d2', t:'derivation · policy', l:'service overdue → weight', cid:'sha256:9a4b…', x:.72, y:.42},
-    {id:'r1', t:'evidence · sensor A', l:'temp 812 mC', cid:'sha256:7bb9…', x:.15, y:.80, cls:'root'},
+    {id:'r1', t:'evidence · sensor A', l:'temp 812 °C', cid:'sha256:7bb9…', x:.15, y:.80, cls:'root'},
     {id:'r2', t:'evidence · sensor B', l:'stress 415 MPa', cid:'sha256:3d2e…', x:.42, y:.80, cls:'root'},
     {id:'r3', t:'evidence · maint. PDF', l:'p.4 span 12–37', cid:'sha256:c0ff…', x:.72, y:.80, cls:'root'}
   ];
@@ -737,7 +738,7 @@
 
   // ---- agentic orchestration ----
   var AGENTS=[
-    {name:'Extractor', claim:'sensor A · 812 mC', bad:false},
+    {name:'Extractor', claim:'sensor A · 812 °C', bad:false},
     {name:'Retriever', claim:'policy p.4 · span 12', bad:false},
     {name:'Analyst',   claim:'risk = elevated',   bad:false},
     {name:'Drafter',   claim:'unlimited transfer OK', bad:true},   /* the hallucination */
